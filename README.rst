@@ -23,6 +23,23 @@ The Indigo theme will be automatically enabled if you have not previously define
 
     tutor local do settheme indigo
 
+Celery beat (``finishingx_celerybeat``)
+---------------------------------------
+
+This package also ships a second, independent Tutor plugin, ``finishingx_celerybeat`` (``tutorindigo/celerybeat.py``).
+Tutor runs no Celery beat process, so periodic tasks in ``CELERYBEAT_SCHEDULE`` never start. The plugin adds one
+``lms-beat`` service: next to ``lms-worker`` for ``tutor local`` (production settings; the worker executes the tasks),
+and with the development settings for ``tutor dev`` (tasks run eagerly in the beat container). The Compliance Dashboard
+(``training_compliance``) depends on it for its nightly sync at 03:00 Europe/Berlin::
+
+    pip install -e .                       # once after pulling, registers the new entry point
+    tutor plugins enable finishingx_celerybeat
+    tutor config save
+    tutor local start -d lms-beat
+    tutor local logs -f lms-beat           # "Sending due task training-compliance-schedule-nightly" every 10 min
+
+Run exactly one beat per platform.
+
 Configuration
 -------------
 

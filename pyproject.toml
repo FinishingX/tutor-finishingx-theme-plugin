@@ -37,6 +37,7 @@ dev = [
 
 [project.entry-points."tutor.plugin.v1"]
 indigo = "tutorindigo.plugin"
+finishingx_celerybeat = "tutorindigo.celerybeat"
 
 [project.urls]
 Code = "https://github.com/overhangio/tutor-indigo"
